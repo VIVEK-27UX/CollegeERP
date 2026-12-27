@@ -1,32 +1,35 @@
-# 🎓 College ERP System - Java & MySQL
+# CollegeERP
 
-A professional-grade University Management System designed for **Graphic Era University**. This desktop application handles the complete lifecycle of students and faculty, providing real-time analytics and academic tracking.
+A Java Swing desktop application for managing student records, attendance and results at Graphic Era University. It uses JDBC to store records in MySQL.
 
-## 🚀 Key Modules
-- **Admin Dashboard:** High-level overview with live student/faculty counts and record management.
-- **Faculty Portal:** Date-based attendance marking and internal marks entry.
-- **Student Portal:** Personal profile, result viewing, and a visual **Attendance Tracker** (JProgressBar).
-- **Academic Analysis:** Automated performance calculation and "Shortage" alerts for attendance < 75%.
+| Role | Workflow |
+| --- | --- |
+| Administrator | View student and faculty counts and manage records. |
+| Faculty | Mark attendance by date and enter internal marks. |
+| Student | View a profile, check results and identify subjects below 75% attendance. |
 
-## 🛠️ Tech Stack
-- **Language:** Java (Swing GUI)
-- **Database:** MySQL 8.0/9.0
-- **Libraries:** JDBC (MySQL Connector), rs2xml.jar
-- **IDEs:** IntelliJ IDEA
+## Run locally
 
-## 📂 Project Structure
-- `src/`: Source code organized by module (admin, faculty, student).
-- `lib/`: Required `.jar` files for database connectivity and UI tables.
-- `db/`: Contains `setup.sql` to recreate the database schema.
+Use IntelliJ IDEA with a JDK and a local MySQL installation.
 
-## ⚙️ Setup & Installation
-1. **Clone the repo:** `git clone https://github.com/YOUR_USERNAME/CollegeERP.git`
-2. **Database:** Import the `db/setup.sql` file into your MySQL Workbench.
-3. **Libraries:** Add `mysql-connector` and `rs2xml` from the `/lib` folder to your Project Dependencies.
-4. **Connection:** Update `DataBaseConnection.java` with your MySQL credentials.
-5. **Run:** Launch `LoginPage.java` to start the application.
+1. Clone the project and open the CollegeERP folder in IntelliJ.
 
-## 📊 Future Scope
-- PDF Result Generation (Report Cards).
-- Email notifications for attendance shortage.
-- Multi-semester grade history tracking.
+   ```sh
+   git clone https://github.com/VIVEK-27UX/CollegeERP.git
+   cd CollegeERP
+   ```
+
+2. Review [database/setup.sql](database/setup.sql) and run it in MySQL Workbench on a fresh development instance.
+3. Under **Project Structure → Modules → Dependencies**, add the [bundled libraries](lib) if needed. The project uses MySQL Connector/J and rs2xml.
+4. Check the JDBC URL and configure your local credentials in [DataBaseConnection.java](src/collegeapplication/common/DataBaseConnection.java). Keep local credentials out of commits.
+5. Run [LoginPage.java](src/collegeapplication/login/LoginPage.java) to open the sign-in window.
+
+## Explore the code
+
+Start with [faculty attendance entry](src/collegeapplication/faculty/MarkAttendanceDialog.java), then follow the student experience through the [attendance panel](src/collegeapplication/student/AttendancePanel.java) and [analysis panel](src/collegeapplication/student/AnalysisPanel.java).
+
+## Planned features
+
+- PDF report cards
+- Attendance alerts by email
+- Grade history across semesters
